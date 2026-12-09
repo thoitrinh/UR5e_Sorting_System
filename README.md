@@ -25,7 +25,11 @@ Các thành phần được tích hợp thông qua ROS 2. Người vận hành c
 
 ### Video chạy thử hệ thống
 
-[▶ Xem video mô phỏng dây chuyền phân loại (MP4)](assets/simulation-demo.mp4)
+## 🎬 Video mô phỏng UR5e Sorting System
+
+Video trình diễn quá trình robot UR5e nhận diện, gắp và phân loại sản phẩm trên băng tải.
+
+https://github.com/user-attachments/assets/5f431f23-a092-46f7-801f-f587a8372c6e
 
 ### Giao diện HMI Dashboard
 
