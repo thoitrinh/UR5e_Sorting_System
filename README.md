@@ -25,7 +25,7 @@ Các thành phần được tích hợp thông qua ROS 2. Người vận hành c
 
 ### Video chạy thử hệ thống
 
-[▶ Xem video mô phỏng dây chuyền phân loại](assets/simulation-demo.webm)
+[▶ Xem video mô phỏng dây chuyền phân loại (MP4)](assets/simulation-demo.mp4)
 
 ### Giao diện HMI Dashboard
 
@@ -40,6 +40,12 @@ Giao diện cung cấp các chức năng khởi động, dừng cấp phôi, t�
 ### Mô hình mô phỏng trong Gazebo
 
 ![Mô hình robot và khu vực phân loại trong Gazebo](assets/gazebo-scene.webp)
+
+### Giao diện trực quan hóa RViz
+
+RViz 2 được sử dụng để quan sát robot và trạng thái mô phỏng trong ROS 2.
+
+![Mô hình robot UR5e trong RViz](assets/rviz-view.webp)
 
 ## 3. Chức năng chính
 
@@ -183,12 +189,24 @@ Kiểm tra ROS 2 Jazzy, Gazebo Harmonic, MoveIt 2, ROS 2 Control và các phụ 
 
 ---
 
-## 11. Thông tin tác giả và ghi nhận đóng góp
+## 11. Nguồn tham khảo và ghi nhận bên thứ ba
+
+Một số mô hình, mô tả robot, tài nguyên gripper và tiện ích ROS được xây dựng dựa trên hoặc tham khảo các dự án bên thứ ba. Danh sách nguồn và lưu ý giấy phép được ghi tại [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Các nguồn tiêu biểu gồm:
+
+- [Universal Robots – Universal_Robots_ROS2_Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description) – mô tả robot UR và tài nguyên liên quan.
+- [PickNik Robotics – ros2_robotiq_gripper](https://github.com/PickNikRobotics/ros2_robotiq_gripper) – ROS 2 integration cho Robotiq gripper.
+- [omron-sinicx – robotiq-cri](https://github.com/omron-sinicx/robotiq-cri) – gói ROS liên quan đến Robotiq 85/Hand-E.
+- [cambel – ur3](https://github.com/cambel/ur3) – tiện ích ROS cho Universal Robots.
+
+Chỉ những thành phần thực sự được sử dụng hoặc tham khảo mới thuộc phạm vi ghi nhận tương ứng. Cần đối chiếu LICENSE/NOTICE của đúng phiên bản và đúng tệp tài nguyên trước khi phân phối lại.
+
+## 12. Thông tin tác giả và ghi nhận đóng góp
 
 **Tác giả / Người thực hiện dự án:** Võ Thới Trinh
 
-**Hỗ trợ trong quá trình phát triển:** ChatGPT (OpenAI) – hỗ trợ trao đổi kỹ thuật, phân tích lỗi, đề xuất và rà soát một số nội dung mã nguồn.
+**Hỗ trợ trong quá trình phát triển:** ChatGPT (OpenAI) – hỗ trợ trao đổi kỹ thuật, phân tích lỗi, đề xuất và rà soát một số nội dung mã nguồn, hướng dẫn kiểm thử và biên soạn tài liệu dự án.
 
+**Quyền tác giả:** © 2026 Võ Thới Trinh. Nội dung mã nguồn và tài liệu do tác giả thực hiện được công bố trong repository này. Việc sử dụng, sao chép, chỉnh sửa hoặc phân phối cần tuân thủ giấy phép của dự án (nếu được bổ sung) và các quy định pháp luật hiện hành.
 
 **Lưu ý:** Việc ghi nhận ChatGPT ở trên nhằm minh bạch về công cụ hỗ trợ trong quá trình thực hiện; không có ý nghĩa xác lập ChatGPT/OpenAI là đồng tác giả hoặc chuyển giao quyền sở hữu trí tuệ.
 
