@@ -152,7 +152,7 @@ UR5e_Sorting_System/
     └── ur_python_utilities/
 ```
 
-Các thư mục `build/`, `install/` và `log/` được tạo ra trong quá trình biên dịch tại máy người dùng; đây không phải là các thư mục mã nguồn cần thiết để đưa lên GitHub.
+
 
 ## 9. Kiểm tra phiên bản trên GitHub
 
@@ -238,7 +238,7 @@ Một số mô hình, mô tả robot, tài nguyên gripper và tiện ích ROS �
 - [omron-sinicx – robotiq-cri](https://github.com/omron-sinicx/robotiq-cri) – gói ROS liên quan đến Robotiq 85/Hand-E.
 - [cambel – ur3](https://github.com/cambel/ur3) – tiện ích ROS cho Universal Robots.
 
-Chỉ những thành phần thực sự được sử dụng hoặc tham khảo mới thuộc phạm vi ghi nhận tương ứng. Cần đối chiếu LICENSE/NOTICE của đúng phiên bản và đúng tệp tài nguyên trước khi phân phối lại.
+
 
 ## 12. Thông tin tác giả và ghi nhận đóng góp
 
