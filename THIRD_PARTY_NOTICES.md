@@ -16,6 +16,4 @@ là tác giả của toàn bộ hệ thống phân loại được trình bày t
 - **Tác giả / Người thực hiện dự án:** Võ Thới Trinh.
 - **Công cụ hỗ trợ phát triển:** ChatGPT (OpenAI), được sử dụng như công cụ hỗ trợ kỹ thuật.
 
-Các dự án bên thứ ba nêu trên chỉ được ghi nhận đối với những thành phần thực sự được sử dụng
-hoặc tham khảo. Vui lòng đối chiếu các tệp LICENSE/NOTICE trong phiên bản mã nguồn đang dùng
-trước khi phát hành hoặc phân phối lại.
+
