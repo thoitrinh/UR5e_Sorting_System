@@ -192,6 +192,42 @@ ros2 pkg executables ur5e_dashboard
 Kiểm tra ROS 2 Jazzy, Gazebo Harmonic, MoveIt 2, ROS 2 Control và các phụ thuộc của những package trong workspace. Khi xử lý lỗi, nên xem thông báo lỗi CMake/compiler đầu tiên thay vì chỉ xem các dòng cảnh báo cuối cùng.
 
 ---
+## ⚠️ Hạn chế và hướng phát triển (Limitations & Future Improvements)
+
+Mặc dù hệ thống đã tích hợp được robot UR5e, gripper Robotiq 2F-85, băng tải, camera nhận diện màu sắc và giao diện HMI trên ROS 2 Jazzy và Gazebo Harmonic, dự án vẫn còn một số hạn chế cần tiếp tục cải thiện.
+
+### - Hạn chế của cơ cấu gắp (Gripper)
+
+- **Hiện tượng xuyên vật thể (Object Penetration):** Trong một số tình huống, các ngón kẹp của Robotiq 2F-85 có thể xuyên qua hoặc đi sâu vào vật thể thay vì tiếp xúc đúng với bề mặt.
+- **Độ ổn định khi gắp:** Khả năng giữ vật thể chưa thực sự ổn định trong mọi chu trình. Một số trường hợp robot đóng gripper nhưng vật thể không được giữ chắc hoặc không được nâng lên thành công.
+- **Mô phỏng tiếp xúc:** Cần tiếp tục hiệu chỉnh các thông số vật lý, collision geometry và contact parameters để cải thiện độ chính xác khi kẹp vật thể.
+
+### - Hạn chế trong lập kế hoạch chuyển động
+
+- Một số tư thế gắp có thể khiến MoveIt 2 không tìm được nghiệm động học nghịch (IK solution).
+- Quá trình lập kế hoạch quỹ đạo đôi khi thất bại khi robot tiến gần giới hạn khớp hoặc gặp ràng buộc va chạm.
+- Cần tối ưu thêm thời gian lập kế hoạch và chuyển động để tăng tốc độ xử lý sản phẩm.
+
+### - Hạn chế của nhận diện và phân loại
+
+- Kết quả nhận diện màu sắc có thể bị ảnh hưởng bởi điều kiện ánh sáng, góc quan sát và vị trí vật thể.
+- Cần cải thiện khả năng nhận diện khi nhiều vật thể xuất hiện đồng thời hoặc nằm gần nhau.
+- Độ ổn định của quá trình đồng bộ giữa camera, băng tải và robot vẫn cần được đánh giá thêm trong các tình huống vận hành liên tục.
+
+### - Hạn chế về tính thực tế của mô phỏng
+
+- Môi trường Gazebo là mô hình mô phỏng, chưa thể phản ánh hoàn toàn ma sát, độ đàn hồi, lực tiếp xúc và sai số cơ khí của hệ thống thực.
+- Kết quả hoạt động trong mô phỏng không đồng nghĩa hệ thống đã sẵn sàng triển khai trực tiếp trên robot vật lý.
+
+### - Hướng phát triển trong tương lai
+
+- Hiệu chỉnh collision geometry và thông số vật lý của Robotiq 2F-85 nhằm hạn chế hiện tượng xuyên vật thể.
+- Cải thiện cơ chế phát hiện tiếp xúc và xác nhận trạng thái gắp trước khi thực hiện chuyển động nâng.
+- Tối ưu thuật toán lập kế hoạch chuyển động và lựa chọn nghiệm IK.
+- Nâng cao độ chính xác của nhận diện màu sắc và khả năng xử lý nhiều vật thể.
+- Tích hợp cảm biến lực/mô-men xoắn để giám sát quá trình tiếp xúc và gắp vật thể.
+- Tiến tới thử nghiệm trên hệ thống UR5e và gripper vật lý để đánh giá khả năng triển khai thực tế.
+
 
 ## 11. Nguồn tham khảo và ghi nhận bên thứ ba
 
