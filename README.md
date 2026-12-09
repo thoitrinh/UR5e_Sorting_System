@@ -187,9 +187,8 @@ Kiểm tra ROS 2 Jazzy, Gazebo Harmonic, MoveIt 2, ROS 2 Control và các phụ 
 
 **Tác giả / Người thực hiện dự án:** Võ Thới Trinh
 
-**Hỗ trợ trong quá trình phát triển:** ChatGPT (OpenAI) – hỗ trợ trao đổi kỹ thuật, phân tích lỗi, đề xuất và rà soát một số nội dung mã nguồn, hướng dẫn kiểm thử và biên soạn tài liệu dự án.
+**Hỗ trợ trong quá trình phát triển:** ChatGPT (OpenAI) – hỗ trợ trao đổi kỹ thuật, phân tích lỗi, đề xuất và rà soát một số nội dung mã nguồn.
 
-**Quyền tác giả:** © 2026 Võ Thới Trinh. Nội dung mã nguồn và tài liệu do tác giả thực hiện được công bố trong repository này. Việc sử dụng, sao chép, chỉnh sửa hoặc phân phối cần tuân thủ giấy phép của dự án (nếu được bổ sung) và các quy định pháp luật hiện hành.
 
 **Lưu ý:** Việc ghi nhận ChatGPT ở trên nhằm minh bạch về công cụ hỗ trợ trong quá trình thực hiện; không có ý nghĩa xác lập ChatGPT/OpenAI là đồng tác giả hoặc chuyển giao quyền sở hữu trí tuệ.
 
