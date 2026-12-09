@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ur5e_simulation</name>
+  <version>0.0.1</version>
+  <description>UR5e robotic arm factory simulation</description>
+
+  <maintainer email="vothoitrinh@todo.todo">vothoitrinh</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>color_detection</exec_depend>
+  <exec_depend>conveyor_manager</exec_depend>
+  <exec_depend>ur5e_pick_control</exec_depend>
+  <exec_depend>runtime_link_attacher</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>shape_msgs</exec_depend>
+  <exec_depend>shape_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+
+  <exec_depend>ur_gripper_gz</exec_depend>
+  <exec_depend>ur_gripper_gz_moveit_config</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

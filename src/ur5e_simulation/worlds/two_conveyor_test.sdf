@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf version="1.9">
+  <world name="two_conveyor_test">
+
+    <physics name="physics" type="dart">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <!-- DART is required by the runtime DetachableJoint feature used to
+         attach spawned workpieces to the UR5e. Do not override with Bullet:
+         Gazebo Sim Bullet backends do not currently implement this feature.
+         The pick controller attaches the centered workpiece to wrist_3_link
+         while the Robotiq fingers are still open, then closes and lifts it. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      <engine>
+        <filename>gz-physics-dartsim-plugin</filename>
+      </engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+
+    <!-- Runtime fixed-joint attach/detach for dynamically spawned workpieces. -->
+    <plugin filename="libruntime_link_attacher.so"
+            name="runtime_link_attacher::RuntimeLinkAttacher">
+      <ros_namespace>/runtime_link_attacher</ros_namespace>
+      <service_timeout_sec>2.0</service_timeout_sec>
+    </plugin>
+
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+
+    <light name="sun" type="directional">
+      <pose>0 0 5 0 0 0</pose>
+      <direction>-0.5 0.1 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 10</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 10</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.35 0.35 0.35 1</ambient>
+            <diffuse>0.35 0.35 0.35 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- UR5e pedestal: top surface at z=0.20 m, aligned with raised robot base. -->
+    <model name="ur5e_pedestal">
+      <static>true</static>
+      <pose>1.25 -1.00 0.10 0 0 0</pose>
+      <link name="pedestal_link">
+        <collision name="pedestal_collision">
+          <geometry><box><size>0.35 0.35 0.20</size></box></geometry>
+        </collision>
+        <visual name="pedestal_visual">
+          <geometry><box><size>0.35 0.35 0.20</size></box></geometry>
+          <material><ambient>0.25 0.25 0.28 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ZONE 1 -->
+    <include>
+      <uri>model://conveyor</uri>
+      <name>conveyor_zone1</name>
+      <pose>0 -0.35 0.45 0 0 0</pose>
+    </include>
+
+    <!-- ZONE 2 -->
+    <include>
+      <uri>model://conveyor_zone2</uri>
+      <name>conveyor_zone2</name>
+      <pose>1.20 -0.35 0.45 0 0 0</pose>
+    </include>
+
+
+    <!-- THREE SORTING BINS -->
+    <include>
+      <uri>model://sorting_bin_red</uri>
+      <name>bin_red</name>
+      <pose>0.75 -1.55 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://sorting_bin_green</uri>
+      <name>bin_green</name>
+      <pose>1.25 -1.75 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://sorting_bin_blue</uri>
+      <name>bin_blue</name>
+      <pose>1.75 -1.55 0 0 0 0</pose>
+    </include>
+
+
+    <!-- OVERHEAD RGB CAMERA GANTRY -->
+    <include>
+      <uri>model://camera_gantry</uri>
+      <name>camera_gantry</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>

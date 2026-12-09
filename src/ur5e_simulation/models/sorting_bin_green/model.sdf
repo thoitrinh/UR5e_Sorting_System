@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="sorting_bin_green">
+    <static>true</static>
+
+    <link name="bin_link">
+
+      <!-- BOTTOM -->
+      <collision name="bottom_collision">
+        <pose>0 0 0.01 0 0 0</pose>
+        <geometry>
+          <box><size>0.42 0.36 0.02</size></box>
+        </geometry>
+      </collision>
+      <visual name="bottom_visual">
+        <pose>0 0 0.01 0 0 0</pose>
+        <geometry>
+          <box><size>0.42 0.36 0.02</size></box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.35 0.35 1</ambient>
+          <diffuse>0.45 0.45 0.45 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- LEFT WALL -->
+      <collision name="left_wall_collision">
+        <pose>0 0.17 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.42 0.02 0.25</size></box>
+        </geometry>
+      </collision>
+      <visual name="left_wall_visual">
+        <pose>0 0.17 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.42 0.02 0.25</size></box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.35 0.35 1</ambient>
+          <diffuse>0.45 0.45 0.45 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- RIGHT WALL -->
+      <collision name="right_wall_collision">
+        <pose>0 -0.17 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.42 0.02 0.25</size></box>
+        </geometry>
+      </collision>
+      <visual name="right_wall_visual">
+        <pose>0 -0.17 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.42 0.02 0.25</size></box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.35 0.35 1</ambient>
+          <diffuse>0.45 0.45 0.45 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- FRONT WALL -->
+      <collision name="front_wall_collision">
+        <pose>0.20 0 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.32 0.25</size></box>
+        </geometry>
+      </collision>
+      <visual name="front_wall_visual">
+        <pose>0.20 0 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.32 0.25</size></box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.35 0.35 1</ambient>
+          <diffuse>0.45 0.45 0.45 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- BACK WALL -->
+      <collision name="back_wall_collision">
+        <pose>-0.20 0 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.32 0.25</size></box>
+        </geometry>
+      </collision>
+      <visual name="back_wall_visual">
+        <pose>-0.20 0 0.135 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.32 0.25</size></box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.35 0.35 1</ambient>
+          <diffuse>0.45 0.45 0.45 1</diffuse>
+        </material>
+      </visual>
+
+
+      <visual name="bin_label_plate">
+        <pose>0 0.182 0.195 0 0 0</pose>
+        <geometry><plane><normal>0 1 0</normal><size>0.28 0.085</size></plane></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://sorting_bin_green/materials/textures/green_label.png</albedo_map><metalness>0</metalness><roughness>1</roughness></metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="cable_chain">
+    <static>false</static>
+
+    <!-- Left short cable (0.2 m, 0.01 kg) -->
+    <link name="left_short_cable">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>0.00003358</ixx>
+          <iyy>0.00003358</iyy>
+          <izz>0.00000005</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="left_short_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>0.2</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="left_short_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>0.2</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.8 0.2 0.2 1</ambient>
+          <diffuse>0.8 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Rod -->
+    <link name="rod">
+      <pose>0 0 -0.25 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.00042708</ixx>
+          <iyy>0.00042708</iyy>
+          <izz>0.00000100</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="rod_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.01</radius>
+            <length>0.3</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rod_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.01</radius>
+            <length>0.3</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.2 0.2 0.8 1</ambient>
+          <diffuse>0.2 0.2 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Long cable (4.5 m, 0.1 kg) -->
+    <link name="long_cable">
+      <pose>0 0 -2.65 0 0 0</pose>
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.16875021</ixx>
+          <iyy>0.16875021</iyy>
+          <izz>0.00000125</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="long_cable_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>4.5</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="long_cable_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>4.5</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.2 0.8 0.2 1</ambient>
+          <diffuse>0.2 0.8 0.2 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Right short cable (0.2 m, 0.01 kg) -->
+    <link name="right_short_cable">
+      <pose>0 0 -5.05 0 0 0</pose>
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>0.00003358</ixx>
+          <iyy>0.00003358</iyy>
+          <izz>0.00000005</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="right_short_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>0.2</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="right_short_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>0.2</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.8 0.2 0.2 1</ambient>
+          <diffuse>0.8 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Spherical joint: left short cable -> rod -->
+    <joint name="left_to_rod_joint" type="ball">
+      <parent>left_short_cable</parent>
+      <child>rod</child>
+      <pose>0 0 -0.1 0 0 0</pose>
+    </joint>
+
+    <!-- Spherical joint: rod -> long cable -->
+    <joint name="rod_to_long_joint" type="ball">
+      <parent>rod</parent>
+      <child>long_cable</child>
+      <pose>0 0 -0.4 0 0 0</pose>
+    </joint>
+
+    <!-- Spherical joint: long cable -> right short cable -->
+    <joint name="long_to_right_joint" type="ball">
+      <parent>long_cable</parent>
+      <child>right_short_cable</child>
+      <pose>0 0 -4.9 0 0 0</pose>
+    </joint>
+
+  </model>
+</sdf>

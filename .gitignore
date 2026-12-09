@@ -1,0 +1,66 @@
+# ROS 2 build artifacts
+/build/
+/install/
+/log/
+
+# Python generated files
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Backup files
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*.before_*
+*.old
+*.save
+
+# Workspace backup folders
+/backup*/
+/src_backup*/
+/.backup*/
+/.ur5e*/
+/.runtime_link_scope_backup*/
+/patch_v3/
+/temp_test/
+/ur5e_complete_patch/
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.gz
+
+# Historical source backups (keep active source only)
+**/*.bak
+**/*.bak.*
+**/*.bak_*
+**/*.backup
+**/*.backup.*
+**/*.backup_*
+**/*.before_*
+**/*_backup.cpp
+**/.gripper_software_sync_backup/
+**/.backup*/
+**/.ur5e*/
+
+# Temporary build and test material
+symlink_install_manifest.txt
+
+# Historical backup files - preserve locally, exclude from Git
+**/*.bak*
+**/*.backup*
+**/*_backup.*
+**/.gripper_software_sync_backup/

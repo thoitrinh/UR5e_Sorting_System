@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="camera_gantry">
+    <static>true</static>
+
+    <link name="frame">
+
+      <!-- ============================= -->
+      <!-- TWO STEEL SUPPORT POSTS       -->
+      <!-- ============================= -->
+
+      <collision name="post_left_collision">
+        <pose>0.62 0.15 0.875 0 0 0</pose>
+        <geometry><box><size>0.06 0.06 1.75</size></box></geometry>
+      </collision>
+      <visual name="post_left">
+        <pose>0.62 0.15 0.875 0 0 0</pose>
+        <geometry><box><size>0.06 0.06 1.75</size></box></geometry>
+        <material>
+          <ambient>0.30 0.34 0.40 1</ambient>
+          <diffuse>0.30 0.34 0.40 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+        </material>
+      </visual>
+
+      <collision name="post_right_collision">
+        <pose>1.78 0.15 0.875 0 0 0</pose>
+        <geometry><box><size>0.06 0.06 1.75</size></box></geometry>
+      </collision>
+      <visual name="post_right">
+        <pose>1.78 0.15 0.875 0 0 0</pose>
+        <geometry><box><size>0.06 0.06 1.75</size></box></geometry>
+        <material>
+          <ambient>0.30 0.34 0.40 1</ambient>
+          <diffuse>0.30 0.34 0.40 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+        </material>
+      </visual>
+
+      <!-- FOOT PLATES -->
+      <visual name="foot_left">
+        <pose>0.62 0.15 0.035 0 0 0</pose>
+        <geometry><box><size>0.22 0.22 0.07</size></box></geometry>
+        <material>
+          <ambient>0.12 0.14 0.17 1</ambient>
+          <diffuse>0.12 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foot_right">
+        <pose>1.78 0.15 0.035 0 0 0</pose>
+        <geometry><box><size>0.22 0.22 0.07</size></box></geometry>
+        <material>
+          <ambient>0.12 0.14 0.17 1</ambient>
+          <diffuse>0.12 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ============================= -->
+      <!-- TOP CROSS BEAM                -->
+      <!-- ============================= -->
+
+      <collision name="top_beam_collision">
+        <pose>1.20 0.15 1.72 0 0 0</pose>
+        <geometry><box><size>1.22 0.06 0.06</size></box></geometry>
+      </collision>
+      <visual name="top_beam">
+        <pose>1.20 0.15 1.72 0 0 0</pose>
+        <geometry><box><size>1.22 0.06 0.06</size></box></geometry>
+        <material>
+          <ambient>0.22 0.26 0.32 1</ambient>
+          <diffuse>0.22 0.26 0.32 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+        </material>
+      </visual>
+
+      <!-- REINFORCEMENT BRACES -->
+      <visual name="brace_left">
+        <pose>0.78 0.15 1.58 0 -0.65 0</pose>
+        <geometry><box><size>0.045 0.05 0.40</size></box></geometry>
+        <material>
+          <ambient>0.38 0.42 0.48 1</ambient>
+          <diffuse>0.38 0.42 0.48 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="brace_right">
+        <pose>1.62 0.15 1.58 0 0.65 0</pose>
+        <geometry><box><size>0.045 0.05 0.40</size></box></geometry>
+        <material>
+          <ambient>0.38 0.42 0.48 1</ambient>
+          <diffuse>0.38 0.42 0.48 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ============================= -->
+      <!-- CANTILEVER CAMERA ARM         -->
+      <!-- ============================= -->
+
+      <collision name="cantilever_collision">
+        <pose>1.20 -0.10 1.70 0 0 0</pose>
+        <geometry><box><size>0.06 0.56 0.06</size></box></geometry>
+      </collision>
+      <visual name="cantilever_arm">
+        <pose>1.20 -0.10 1.70 0 0 0</pose>
+        <geometry><box><size>0.06 0.56 0.06</size></box></geometry>
+        <material>
+          <ambient>0.22 0.26 0.32 1</ambient>
+          <diffuse>0.22 0.26 0.32 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+        </material>
+      </visual>
+
+      <!-- CAMERA MOUNT BRACKET -->
+      <visual name="camera_mount">
+        <pose>1.20 -0.35 1.635 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 0.07</size></box></geometry>
+        <material>
+          <ambient>0.12 0.14 0.17 1</ambient>
+          <diffuse>0.12 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ============================= -->
+      <!-- INDUSTRIAL RGB CAMERA BODY    -->
+      <!-- ============================= -->
+
+      <collision name="camera_body_collision">
+        <pose>1.20 -0.35 1.565 0 0 0</pose>
+        <geometry><box><size>0.18 0.14 0.09</size></box></geometry>
+      </collision>
+
+      <visual name="camera_body">
+        <pose>1.20 -0.35 1.565 0 0 0</pose>
+        <geometry><box><size>0.18 0.14 0.09</size></box></geometry>
+        <material>
+          <ambient>0.055 0.065 0.08 1</ambient>
+          <diffuse>0.055 0.065 0.08 1</diffuse>
+          <specular>0.7 0.7 0.7 1</specular>
+        </material>
+      </visual>
+
+      <!-- LENS BARREL -->
+      <visual name="camera_lens">
+        <pose>1.20 -0.35 1.495 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.043</radius>
+            <length>0.055</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.12 0.15 1</ambient>
+          <diffuse>0.10 0.12 0.15 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- LENS FRONT GLASS -->
+      <visual name="lens_glass">
+        <pose>1.20 -0.35 1.463 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.034</radius>
+            <length>0.008</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.02 0.12 0.20 1</ambient>
+          <diffuse>0.02 0.12 0.20 1</diffuse>
+          <specular>0.9 0.9 0.9 1</specular>
+        </material>
+      </visual>
+
+      <!-- RGB CAMERA SENSOR -->
+      <sensor name="overhead_rgb_camera" type="camera">
+        <pose>1.20 -0.35 1.455 0 1.5707963 0</pose>
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+        <topic>/camera/image_raw</topic>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>5.0</far>
+          </clip>
+        </camera>
+      </sensor>
+
+    </link>
+  </model>
+</sdf>

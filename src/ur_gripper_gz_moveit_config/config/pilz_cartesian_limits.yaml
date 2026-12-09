@@ -1,0 +1,7 @@
+# Pilz Cartesian limits for the UR5e + Robotiq 2F-85 Gazebo simulation.
+# Units: m/s, m/s^2, rad/s.
+cartesian_limits:
+  max_trans_vel: 0.20
+  max_trans_acc: 0.40
+  max_trans_dec: -0.40
+  max_rot_vel: 0.50
