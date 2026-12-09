@@ -1,167 +1,165 @@
 <div align="center">
 
-# UR5e Intelligent Conveyor Sorting System
+# HỆ THỐNG PHÂN LOẠI SẢN PHẨM TỰ ĐỘNG SỬ DỤNG ROBOT UR5e
 
-**Automated color-based product sorting with ROS 2 Jazzy, Gazebo Harmonic and MoveIt 2**
+### Mô phỏng dây chuyền phân loại sản phẩm theo màu sắc với ROS 2 Jazzy, Gazebo Harmonic và MoveIt 2
 
-[![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros)](https://docs.ros.org/en/jazzy/)
-[![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic-6A9A32)](https://gazebosim.org/)
-[![MoveIt 2](https://img.shields.io/badge/MoveIt-2-3C78D8)](https://moveit.ros.org/)
+![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros)
+![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)
+![Gazebo Harmonic](https://img.shields.io/badge/Gazebo-Harmonic-6A9A32)
+![MoveIt 2](https://img.shields.io/badge/MoveIt-2-3C78D8)
 
 </div>
 
 ---
 
-## Overview
+## 1. Giới thiệu dự án
 
-This project is a ROS 2-based simulation of an automated conveyor sorting cell. A **UR5e six-axis robotic arm** equipped with a **Robotiq 2F-85 gripper** works with conveyor equipment, a camera-based color detection pipeline, sorting bins and an HMI dashboard.
+Dự án xây dựng mô hình mô phỏng dây chuyền phân loại sản phẩm tự động sử dụng robot công nghiệp **UR5e 6 bậc tự do**, kết hợp với tay gắp **Robotiq 2F-85**, hệ thống băng tải, camera nhận diện màu sắc và giao diện giám sát – điều khiển HMI.
 
-The system is launched through the project's integrated **HMI Dashboard**. The dashboard provides simulation controls and an overview of operating status, product counts, conveyor speeds, camera monitoring, robot joint plots and operation logs.
+Hệ thống được phát triển trên nền tảng **ROS 2 Jazzy**, mô phỏng trong **Gazebo Harmonic** và sử dụng **MoveIt 2** để lập kế hoạch, điều khiển chuyển động robot.
 
-> This repository contains a simulation project. The screenshots and demonstration recording below are from the project running in the author's environment.
+Các thành phần được tích hợp thông qua ROS 2. Người vận hành có thể khởi động hệ thống từ giao diện HMI Dashboard bằng một lệnh duy nhất.
 
-## Demo
+## 2. Video và hình ảnh mô phỏng
 
-### Simulation recording
+### Video chạy thử hệ thống
 
-[▶ Watch the simulation demonstration](assets/simulation-demo.webm)
+[▶ Xem video mô phỏng dây chuyền phân loại](assets/simulation-demo.webm)
 
-The recording shows the Gazebo conveyor cell and the HMI, including the camera view and system monitoring interface.
+### Giao diện HMI Dashboard
 
-### HMI dashboard
+Giao diện cung cấp các chức năng khởi động, dừng cấp phôi, tạm dừng, đặt lại và tắt mô phỏng; lựa chọn chế độ Auto/Manual; theo dõi trạng thái hệ thống, số lượng sản phẩm đã phân loại, tốc độ băng tải, hình ảnh camera, biểu đồ khớp robot và nhật ký vận hành.
 
-![UR5e HMI dashboard](assets/hmi-dashboard.webp)
+![Giao diện HMI Dashboard](assets/hmi-dashboard.webp)
 
-### Camera view
+### Hình ảnh camera băng tải
 
-![Conveyor camera view](assets/camera-view.webp)
+![Camera giám sát băng tải](assets/camera-view.webp)
 
-### Gazebo simulation scene
+### Mô hình mô phỏng trong Gazebo
 
-![Gazebo simulation scene](assets/gazebo-scene.webp)
+![Mô hình robot và khu vực phân loại trong Gazebo](assets/gazebo-scene.webp)
 
-## Main features
+## 3. Chức năng chính
 
-- UR5e 6-DOF robot arm simulation.
-- Robotiq 2F-85 gripper integration.
-- Conveyor-based workpiece handling.
-- Camera image and color-detection pipeline.
-- Color-based sorting workflow and sorting bins.
-- MoveIt 2 motion planning and trajectory execution.
-- ROS 2 communication between simulation, perception, conveyor and robot-control components.
-- HMI dashboard for starting/stopping the simulation, selecting Auto/Manual mode, monitoring camera images, viewing joint plots, product statistics and operation logs.
+- Mô phỏng robot công nghiệp UR5e gồm 6 bậc tự do.
+- Tích hợp tay gắp Robotiq 2F-85.
+- Mô phỏng hệ thống băng tải vận chuyển phôi.
+- Thu nhận hình ảnh từ camera và nhận diện màu sắc sản phẩm.
+- Phân loại sản phẩm theo màu và đưa vào các thùng tương ứng.
+- Sử dụng MoveIt 2 để lập kế hoạch và thực thi chuyển động robot.
+- Trao đổi dữ liệu giữa các thành phần thông qua ROS 2 topics.
+- Giám sát và điều khiển hệ thống thông qua HMI Dashboard.
+- Hiển thị thống kê sản phẩm, trạng thái vận hành, hình ảnh camera và thông tin chuyển động robot.
 
-## Technology stack
+## 4. Công nghệ sử dụng
 
-| Component | Technology |
+| Thành phần | Công nghệ |
 |---|---|
-| Operating system | Ubuntu 24.04 LTS |
-| Robotics middleware | ROS 2 Jazzy |
-| Simulation | Gazebo Harmonic |
-| Motion planning | MoveIt 2 |
-| Robot | Universal Robots UR5e |
-| Gripper | Robotiq 2F-85 |
-| Programming | C++ / Python |
-| Visualization and operation | RViz 2 / HMI Dashboard |
+| Hệ điều hành | Ubuntu 24.04 LTS |
+| Middleware robot | ROS 2 Jazzy |
+| Môi trường mô phỏng | Gazebo Harmonic |
+| Lập kế hoạch chuyển động | MoveIt 2 |
+| Robot công nghiệp | Universal Robots UR5e |
+| Tay gắp | Robotiq 2F-85 |
+| Ngôn ngữ lập trình | C++ và Python |
+| Hiển thị và giám sát | RViz 2 và HMI Dashboard |
 
-## Prerequisites
+## 5. Yêu cầu hệ thống
 
-The project was built and tested in the author's environment with:
+Dự án được xây dựng và kiểm tra trong môi trường:
 
-- Ubuntu 24.04 LTS
-- ROS 2 Jazzy
-- Gazebo Harmonic and the ROS-Gazebo integration packages used by the project
-- MoveIt 2 and the required ROS 2 control packages
-- `colcon` and `rosdep`
+- Ubuntu 24.04 LTS.
+- ROS 2 Jazzy.
+- Gazebo Harmonic và các gói tích hợp ROS – Gazebo cần thiết.
+- MoveIt 2 và các gói ROS 2 Control tương ứng.
+- `colcon` và `rosdep`.
 
-The required ROS packages and system dependencies must be installed before building. Package availability can vary depending on the ROS 2 installation and the machine.
+Máy tính cần có cấu hình phù hợp để chạy đồng thời Gazebo, RViz/MoveIt và giao diện HMI. Hiệu năng thực tế phụ thuộc vào CPU, GPU, driver đồ họa và các gói phụ thuộc được cài đặt.
 
-## Installation
+## 6. Cài đặt dự án
 
-Clone the repository:
+### Bước 1. Tải mã nguồn
 
 ```bash
 git clone https://github.com/thoitrinh/UR5e_Sorting_System.git
 cd UR5e_Sorting_System
 ```
 
-Source ROS 2 Jazzy:
+### Bước 2. Nạp môi trường ROS 2 Jazzy
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ```
 
-Install resolvable dependencies:
+### Bước 3. Cài đặt các gói phụ thuộc
 
 ```bash
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-Build the workspace:
+### Bước 4. Biên dịch workspace
 
 ```bash
 colcon build --symlink-install
 ```
 
-Source the workspace:
+### Bước 5. Nạp workspace
 
 ```bash
 source install/setup.bash
 ```
 
-**Dependency note:** In the author's clean-clone test, `rosdep` printed unresolved-key messages for `ament_python` and `cartesian_controller_simulation`, but continued installing resolvable dependencies and the subsequent build completed successfully. If `rosdep` reports unresolved keys on another machine, review those package manifests and install the corresponding dependencies available for that ROS 2 installation before building.
+**Lưu ý về rosdep:** Trong lần kiểm tra clone sạch của tác giả, `rosdep` có thông báo chưa tìm thấy khóa cho `ament_python` và `cartesian_controller_simulation`. Lệnh vẫn cài đặt các phụ thuộc có thể phân giải và quá trình `colcon build` sau đó hoàn tất. Nếu gặp thông báo tương tự trên máy khác, cần kiểm tra các khai báo phụ thuộc trong package tương ứng và cài đặt những gói phù hợp với bản ROS 2 đang sử dụng.
 
-## Run the complete system
+## 7. Khởi chạy toàn bộ hệ thống
 
-The simulation is integrated with the HMI Dashboard. After building and sourcing the workspace, start the system with this single command:
+Dự án đã tích hợp quá trình khởi động mô phỏng với HMI Dashboard. Sau khi build thành công và nạp workspace, chạy **một lệnh duy nhất**:
 
 ```bash
 ros2 run ur5e_dashboard dashboard
 ```
 
-Use the dashboard controls to start, pause, reset or shut down the simulation and to select Auto or Manual mode.
+Sử dụng các nút điều khiển trên HMI để vận hành hệ thống, bao gồm khởi động, dừng cấp phôi, tạm dừng, đặt lại, tắt mô phỏng và lựa chọn chế độ Auto/Manual.
 
-**Important:** For the integrated workflow, start the system through the dashboard command above. Do not separately launch `simulation.launch.py` unless you are intentionally debugging or running the simulation independently.
+> Đối với quy trình vận hành tích hợp, hãy khởi chạy bằng lệnh Dashboard ở trên. Không cần chạy riêng `simulation.launch.py` trong quy trình này.
 
-## Workspace structure
+## 8. Cấu trúc workspace
 
 ```text
 UR5e_Sorting_System/
-├── src/
-│   ├── cartesian_controllers/
-│   ├── color_detection/
-│   ├── conveyor_manager/
-│   ├── runtime_link_attacher/
-│   ├── ur5e_dashboard/
-│   ├── ur5e_pick_control/
-│   ├── ur5e_simulation/
-│   ├── ur_gripper_gz/
-│   ├── ur_gripper_gz_moveit_config/
-│   └── ur_python_utilities/
-├── build/       # generated locally by colcon
-├── install/     # generated locally by colcon
-└── log/         # generated locally by colcon
+└── src/
+    ├── cartesian_controllers/
+    ├── color_detection/
+    ├── conveyor_manager/
+    ├── runtime_link_attacher/
+    ├── ur5e_dashboard/
+    ├── ur5e_pick_control/
+    ├── ur5e_simulation/
+    ├── ur_gripper_gz/
+    ├── ur_gripper_gz_moveit_config/
+    └── ur_python_utilities/
 ```
 
-The `build/`, `install/` and `log/` directories are generated locally when the workspace is built and are not required in the source repository.
+Các thư mục `build/`, `install/` và `log/` được tạo ra trong quá trình biên dịch tại máy người dùng; đây không phải là các thư mục mã nguồn cần thiết để đưa lên GitHub.
 
-## Verification
+## 9. Kiểm tra phiên bản trên GitHub
 
-The published GitHub revision was cloned into a separate test workspace and checked by the author:
+Phiên bản mã nguồn công khai đã được tải về một workspace riêng và kiểm tra:
 
-- Git commit tested: `6e74f83`
-- `colcon list`: 18 packages detected
-- `colcon build --symlink-install`: 18 packages finished
-- The integrated HMI dashboard command was run from the cloned workspace.
+- Mã commit ban đầu: `6e74f83`.
+- `colcon list` nhận diện 18 package.
+- `colcon build --symlink-install` hoàn tất với 18 package.
+- Lệnh `ros2 run ur5e_dashboard dashboard` đã được chạy thử từ workspace clone.
 
-Runtime behavior may depend on the host computer, graphics drivers, installed ROS 2 packages and simulation environment.
+Kết quả chạy có thể khác nhau tùy cấu hình máy tính, driver đồ họa và các gói phụ thuộc được cài đặt.
 
-## Troubleshooting
+## 10. Xử lý một số vấn đề thường gặp
 
-### `ros2: command not found` or packages are not found
+### Không tìm thấy lệnh ROS 2 hoặc package
 
-Open a new terminal and source both environments:
+Mở terminal mới và nạp lại môi trường:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -169,13 +167,9 @@ cd ~/UR5e_Sorting_System
 source install/setup.bash
 ```
 
-### Build fails
+### Không tìm thấy lệnh Dashboard
 
-Check that ROS 2 Jazzy and the required simulation, MoveIt 2 and ROS 2 control dependencies are installed. Then review the first actual compiler or CMake error in the build output.
-
-### Dashboard command is not found
-
-Confirm that the workspace build completed and that `install/setup.bash` was sourced:
+Kiểm tra workspace đã build thành công và đã được source:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -183,17 +177,30 @@ source ~/UR5e_Sorting_System/install/setup.bash
 ros2 pkg executables ur5e_dashboard
 ```
 
-## Author
+### Build gặp lỗi
 
-**Vo Thoi Trinh**
+Kiểm tra ROS 2 Jazzy, Gazebo Harmonic, MoveIt 2, ROS 2 Control và các phụ thuộc của những package trong workspace. Khi xử lý lỗi, nên xem thông báo lỗi CMake/compiler đầu tiên thay vì chỉ xem các dòng cảnh báo cuối cùng.
 
-Project: UR5e Intelligent Conveyor Sorting System  
-Repository: https://github.com/thoitrinh/UR5e_Sorting_System
+---
+
+## 11. Thông tin tác giả và ghi nhận đóng góp
+
+**Tác giả / Người thực hiện dự án:** Võ Thới Trinh
+
+**Hỗ trợ trong quá trình phát triển:** ChatGPT (OpenAI) – hỗ trợ trao đổi kỹ thuật, phân tích lỗi, đề xuất và rà soát một số nội dung mã nguồn, hướng dẫn kiểm thử và biên soạn tài liệu dự án.
+
+**Quyền tác giả:** © 2026 Võ Thới Trinh. Nội dung mã nguồn và tài liệu do tác giả thực hiện được công bố trong repository này. Việc sử dụng, sao chép, chỉnh sửa hoặc phân phối cần tuân thủ giấy phép của dự án (nếu được bổ sung) và các quy định pháp luật hiện hành.
+
+**Lưu ý:** Việc ghi nhận ChatGPT ở trên nhằm minh bạch về công cụ hỗ trợ trong quá trình thực hiện; không có ý nghĩa xác lập ChatGPT/OpenAI là đồng tác giả hoặc chuyển giao quyền sở hữu trí tuệ.
+
+**Repository:** https://github.com/thoitrinh/UR5e_Sorting_System
 
 ---
 
 <div align="center">
 
-**Built with ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2**
+**ĐỒ ÁN MÔ PHỎNG HỆ THỐNG PHÂN LOẠI SẢN PHẨM SỬ DỤNG ROBOT UR5e**
+
+*ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2*
 
 </div>
